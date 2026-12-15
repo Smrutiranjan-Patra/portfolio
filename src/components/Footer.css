@@ -1,0 +1,59 @@
+.statusline {
+  padding-top: clamp(72px, 10vw, 120px);
+  padding-bottom: 24px;
+}
+
+.statusline-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+}
+
+.statusline-inner > span,
+.sl-right > * {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+}
+
+.sl-mode {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+}
+
+.sl-branch {
+  background: rgb(var(--accent-rgb) / 0.14);
+  color: var(--accent);
+}
+
+.sl-file {
+  color: var(--fg-muted);
+}
+
+.sl-right {
+  display: inline-flex !important;
+  padding: 0 !important;
+  margin-left: auto;
+  color: var(--fg-dim);
+}
+
+.sl-right a {
+  color: var(--fg);
+  background: rgb(255 255 255 / 0.05);
+}
+
+.sl-right a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .sl-right {
+    margin-left: 0;
+    flex-basis: 100%;
+    border-top: 1px solid var(--glass-border);
+  }
+}

@@ -1,0 +1,53 @@
+# Netlify configuration. Settings here override the Netlify UI.
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  # pdf.js needs Node >= 22.13; Vite needs >= 20.19. 24 is the LTS line.
+  NODE_VERSION = "24"
+  # Secrets and per-site values (REACT_APP_EMAILJS_*, REACT_APP_CHATBOT_*) are
+  # set in the Netlify UI, not here: see README.md, "Deploying to Netlify".
+
+# --- Caching ------------------------------------------------------------------
+
+# Vite puts a content hash in every file name under /assets, so these never
+# change once published: cache them for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The pdf.js worker is a module worker; browsers refuse to run it unless it is
+# served with a JavaScript MIME type.
+[[headers]]
+  for = "/assets/*.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+
+# Always revalidate the service worker, or visitors can get stuck on an old
+# version of the site.
+[[headers]]
+  for = "/service-worker.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# --- Security -----------------------------------------------------------------
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    # What the page may load. Notes on the less obvious entries:
+    #  - script-src 'self': the build has no inline scripts.
+    #  - style-src 'unsafe-inline': one inline <style> in index.html (no white
+    #    flash) plus style attributes; styles can't execute code.
+    #  - connect-src https:: EmailJS, and the chatbot backend, wherever
+    #    REACT_APP_CHATBOT_API_URL points.
+    #  - font-src data:: Vite inlines the tiniest font subsets into the CSS.
+    #  - worker-src: pdf.js renders the resume in a same-origin worker.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"

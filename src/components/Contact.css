@@ -1,0 +1,109 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: rgb(0 0 0 / 0.35);
+  color: var(--fg);
+  font-size: 0.9rem;
+  caret-color: var(--accent);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.6;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--fg-dim);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: rgb(var(--accent-rgb) / 0.6);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.15);
+}
+
+.contact-status {
+  min-height: 1.6em;
+  font-size: 0.85rem;
+}
+
+.contact-status--pending {
+  color: var(--warn);
+}
+
+.contact-status--ok {
+  color: var(--ok);
+}
+
+.contact-status--error {
+  color: var(--danger);
+}
+
+/* --- contact.json ------------------------------------------------------- */
+
+.json {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.json-punct {
+  color: var(--fg-dim);
+}
+
+.json-key {
+  color: var(--accent-2);
+}
+
+.json-string {
+  color: var(--warn);
+}
+
+.json-link {
+  text-decoration: underline;
+  text-decoration-color: rgb(255 181 71 / 0.35);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 160ms ease;
+}
+
+.json-link:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

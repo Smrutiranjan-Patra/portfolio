@@ -6,66 +6,41 @@ import {
   SiAuth0, SiSwagger, SiPytest, SiVitest, SiJenkins, SiNginx, SiSass, SiShadcnui, SiBootstrap
 } from "react-icons/si";
 import { FaAws, FaDatabase } from "react-icons/fa";
-import { TbApi, TbWebhook, TbPlugConnected, TbArrowsExchange } from "react-icons/tb";
+import { TbApi, TbWebhook, TbPlugConnected, TbArrowsExchange, TbBrain, TbPrompt, TbDatabaseSearch, TbMessageChatbot } from "react-icons/tb";
 
 export const portfolio = {
   name: "Smrutiranjan Patra",
   shortName: "Smrutiranjan",
   initials: "SP",
-  role: "Full Stack Developer",
+  role: "AI-Powered Full Stack Developer",
   resumeLabel: "Resume",
-
-  // The little road buddy that hops along beside you. One short line per
-  // section, in his voice rather than Smrutiranjan's.
-  mascot: {
-    name: "Pit",
-    label: "Pit, your road buddy",
-    dismissLabel: "Send Pit home",
-    greeting: "Hop in.",
-    messages: {
-      home: "Buckle up. Five years of road ahead.",
-      about: "That is the driver. He will talk about Flask if you let him.",
-      experience: "This is the good bit. Watch the signs.",
-      project: "Quick detour. He took it because the problem was fun.",
-      skills: "Everything he packed, and where he picked it up.",
-      contact: "End of the road. Go on, say hello.",
-    },
-  },
-
-  // Every section is a stop on one continuous road. `mile` is the marker that
-  // sits on the rail; `label` is the signpost next to it.
-  stops: {
-    home: { mile: "00", label: "Start of the route" },
-    about: { mile: "01", label: "Who is driving" },
-    experience: { mile: "02", label: "The road so far" },
-    project: { mile: "03", label: "Detours" },
-    skills: { mile: "04", label: "What is in the pack" },
-    contact: { mile: "05", label: "Next stop" },
-  },
 
   resumeUrl: "/Smrutiranjan_Patra_Resume.pdf",
   footer: "Built by Smrutiranjan Patra",
-  themeSwitch: {
-    lightLabel: "Light",
-    darkLabel: "Dark",
+
+  // The shell identity shown in prompts: user@host:path$
+  shell: { user: "smrutiranjan", host: "portfolio" },
+
+  // Each section is opened by the command shown above it.
+  sections: {
+    about: { id: "about", nav: "about", command: "cat about.md" },
+    experience: { id: "experience", nav: "experience", command: "git log --graph --decorate" },
+    projects: { id: "projects", nav: "projects", command: "ls -la ~/projects" },
+    skills: { id: "skills", nav: "skills", command: "tree ~/skills -L 2" },
+    contact: { id: "contact", nav: "contact", command: "./contact.sh" },
   },
 
-  navigation: [
-    { label: "Start", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Journey", href: "#experience" },
-    { label: "Projects", href: "#project" },
-    { label: "Skills", href: "#Resume" },
-    { label: "Contact", href: "#Contact" },
-  ],
-
   hero: {
-    eyebrow: "Full Stack Developer",
+    eyebrow: "AI-Powered Full Stack Developer",
     location: "Bhubaneswar, Odisha, India",
     headline:
-      "I build scalable web applications end to end, from Python APIs and async pipelines to React interfaces.",
+      "I build scalable web applications end to end, from Python APIs and async pipelines to React interfaces, and bring LLMs into the products I ship.",
     rolePrefix: "Focused on",
     focusItems: [
+      {
+        label: "LLM-powered features with prompt engineering and RAG",
+        availability: "Open to AI-powered product engineering roles",
+      },
       {
         label: "Python and Flask backend services",
         availability: "Open to full-stack and backend-heavy roles",
@@ -88,7 +63,7 @@ export const portfolio = {
       },
     ],
     description:
-      "I am Smrutiranjan Patra, a full-stack developer with 4+ years of experience building scalable web applications with Python (Flask), Node.js, and React/Next.js. I currently build DCKAP Integrator, an iPaaS platform that connects B2B distributors with ERP, e-commerce, and EDI systems — designing REST APIs, async workflows with Celery and Redis, secure JWT and OAuth 2.0 flows, and the relational data models behind them.",
+      "I am Smrutiranjan Patra, an AI-powered full-stack developer with 4+ years of experience building scalable web applications with Python (Flask), Node.js, and React/Next.js. I currently build DCKAP Integrator, an iPaaS platform that connects B2B distributors with ERP, e-commerce, and EDI systems — designing REST APIs, async workflows with Celery and Redis, secure JWT and OAuth 2.0 flows, and the relational data models behind them.",
     actions: [
       { label: "View projects", href: "#project", variant: "primary" },
       {
@@ -112,20 +87,18 @@ export const portfolio = {
         href: "mailto:guessme.smruti@gmail.com",
       },
     ],
-    availability: "Open to full-stack engineering roles",
-    illustrationLabel: "Map of the route from bootcamp to full-stack developer",
-    illustrationTitle: "The route so far",
-    routeMap: {
-      caption: "The route so far",
-      stops: [
-        { year: "2021", label: "Masai School", note: "Learned to build" },
-        { year: "2022", label: "Influx Worldwide", note: "First production miles" },
-        { year: "2022", label: "DCKAP \u2014 Developer I", note: "Took on the backend" },
-        { year: "2024", label: "DCKAP \u2014 Developer II", note: "Scope went platform-wide" },
-        { year: "2025", label: "Neoathlon \u2014 Founding Engineer", note: "Side hustle, after hours" },
-      ],
-      hereLabel: "You are here",
-    },
+    availability: "Open to AI-powered full-stack engineering roles",
+    // Rendered as the neofetch panel beside the hero.
+    fetch: [
+      { key: "role", value: "AI-Powered Full Stack" },
+      { key: "location", value: "Bhubaneswar, IN" },
+      { key: "uptime", value: "4+ years in production" },
+      { key: "stack", value: "Python \u00b7 Flask \u00b7 React \u00b7 Next.js" },
+      { key: "ai", value: "LLM APIs \u00b7 RAG \u00b7 Prompts" },
+      { key: "async", value: "Celery \u00b7 Redis" },
+      { key: "ship", value: "Docker \u00b7 Jenkins \u00b7 AWS" },
+      { key: "studying", value: "MCA, AI & ML" },
+    ],
     stats: [
       { value: "4+", label: "Years of experience" },
       { value: "20%", label: "Application performance gained" },
@@ -135,11 +108,11 @@ export const portfolio = {
 
   about: {
     eyebrow: "About",
-    headline: "Full-stack developer building integration platforms end to end.",
+    headline: "AI-powered full-stack developer building integration platforms end to end.",
     subheadline:
       "I own features from the database schema and Flask API through the async workers to the React interface on top.",
     description:
-      "Most of my work lives inside DCKAP Integrator, an iPaaS platform that moves data between ERPs, e-commerce storefronts, and EDI partners for B2B distributors. That means designing REST APIs with Flask and SQLAlchemy, modelling data in PostgreSQL, running long jobs through Celery and Redis, securing access with JWT and OAuth 2.0, and building the React and Next.js interfaces that sit in front of it all. I ship it with pytest and Jest coverage, Docker containers, and Jenkins pipelines deploying to AWS.",
+      "Most of my work lives inside DCKAP Integrator, an iPaaS platform that moves data between ERPs, e-commerce storefronts, and EDI partners for B2B distributors. That means designing REST APIs with Flask and SQLAlchemy, modelling data in PostgreSQL, running long jobs through Celery and Redis, securing access with JWT and OAuth 2.0, and building the React and Next.js interfaces that sit in front of it all. I ship it with pytest and Jest coverage, Docker containers, and Jenkins pipelines deploying to AWS. Alongside that, I'm studying for an MCA in AI and Machine Learning and building with LLM APIs, prompt engineering, and retrieval-augmented generation (RAG), and I use AI assistants every day to ship faster.",
     metrics: [
       { value: "4+", label: "Years building production systems" },
       { value: "20%", label: "Application performance improvement" },
@@ -171,6 +144,12 @@ export const portfolio = {
         description:
           "Containerize services with Docker, automate test and deploy through Jenkins to AWS, and back it with pytest, Jest, Vitest, and React Testing Library suites.",
       },
+      {
+        number: "05",
+        title: "AI and LLM features",
+        description:
+          "Integrate LLM APIs into products, design and iterate on prompts, and ground answers in your own data with retrieval-augmented generation (RAG), like the assistant on this site.",
+      },
     ],
     workflow: [
       {
@@ -197,14 +176,14 @@ export const portfolio = {
   },
 
   journeySection: {
-    eyebrow: "The road so far",
+    eyebrow: "Experience",
     headline: "From a commerce degree to building an iPaaS platform end to end",
     subheadline:
-      "Five years of road, in the order it actually happened. Every leg below is a real stop, with what I was handed and what I shipped.",
+      "The history, newest commit first. Each entry is a real role, with what I was handed and what I shipped.",
   },
 
-  // Chronological on purpose: the road runs forwards. The resume PDF keeps the
-  // conventional reverse-chronological order.
+  // Oldest first, as it happened. The experience section reverses it so it
+  // reads like `git log`, newest first.
   journey: [
     {
       kind: "origin",
@@ -213,7 +192,7 @@ export const portfolio = {
       title: "Bachelor of Commerce, Accounting",
       place: "Utkal University, Bhubaneswar, Odisha, India",
       narrative:
-        "The road does not start in a computer science department. I spent four years on ledgers and balance sheets, and everything I know about building software I picked up afterwards, at a keyboard.",
+        "It did not start in a computer science department. I spent four years on ledgers and balance sheets, and everything I know about building software I picked up afterwards, at a keyboard.",
       points: [],
     },
     {
@@ -233,7 +212,7 @@ export const portfolio = {
       title: "Associate Software Developer",
       place: "Influx Worldwide",
       narrative:
-        "First professional miles. Four months is a short stretch, but it is where I learned what production actually costs: a bug you ship is a bug somebody else has to live with.",
+        "My first professional role. Four months is a short stretch, but it is where I learned what production actually costs: a bug you ship is a bug somebody else has to live with.",
       points: [
         "Automated dynamic report generation based on user inputs, reducing manual effort and streamlining operational workflows.",
         "Identified and resolved critical production bugs, strengthening platform uptime.",
@@ -277,33 +256,33 @@ export const portfolio = {
       kind: "ahead",
       marker: "Now",
       period: "2025 - 2027 (Expected)",
-      title: "The road ahead",
+      title: "Master of Computer Applications (in progress)",
       place: "Master of Computer Applications, AI and Machine Learning \u2014 Amity University (Online)",
       narrative:
-        "Studying for an MCA in AI and Machine Learning alongside the day job, and spending spare cycles on LLM APIs, prompt engineering and RAG. That is the next stretch of road.",
+        "Studying for an MCA in AI and Machine Learning alongside the day job, and spending spare cycles on LLM APIs, prompt engineering and RAG.",
       points: [],
     },
   ],
 
   achievementsSection: {
-    eyebrow: "Picked up along the way",
-    headline: "What I am taking with me",
-    subheadline: "The things that came out of the drive, beyond the shipped features.",
+    eyebrow: "Achievements",
+    headline: "Beyond the shipped features",
+    subheadline: "Recognition, promotions, and the people I helped along the way.",
   },
 
   achievements: [
-    "Honored as Employee of the Quarter (Q3 2025) at DCKAP Technologies for consistent delivery and high-impact full-stack contributions.",
-    "Promoted from Product Developer I to Product Developer II in July 2024.",
+    "Earned Employee of the Quarter (Q3 2025) at DCKAP Technologies for consistent delivery and high-impact full-stack contributions.",
+    "Earned a promotion from Product Developer I to Product Developer II in July 2024.",
     "Mentored 2 junior developers on full-stack best practices, code reviews, and testing standards.",
     "Established documentation standards for internal APIs and UI libraries, reducing new-hire onboarding time by around 40%.",
   ],
 
   projectsSection: {
-    eyebrow: "Detours",
-    headline: "Side roads I took because the problem was interesting",
+    eyebrow: "Projects",
+    headline: "Things I built because the problem was interesting",
     subheadline:
       "Builds from outside the day job \u2014 the architecture, trade-offs, and engineering decisions behind each one.",
-    label: "Detour",
+    label: "Side project",
     liveLabel: "Live site",
     repoLabel: "GitHub",
     detailLabel: "What it covers",
@@ -362,29 +341,35 @@ export const portfolio = {
   ],
 
   skillsSection: {
-    eyebrow: "What is in the pack",
-    headline: "Everything I picked up on the way here",
+    eyebrow: "Skills",
+    headline: "The toolchain I build and ship with",
     subheadline:
-      "The backend, frontend, database, testing, and deployment tooling I use to build and ship integration-heavy products \u2014 and the stop on the road where each part of it got packed.",
+      "The AI, backend, frontend, database, testing, and deployment tooling I use to build integration-heavy products \u2014 and where I picked each part of it up.",
   },
 
-  // Where each group joined the trip. Rendered as a note under the group name.
+  // Where each group was picked up. Rendered as a comment beside the group.
   skillGroupNotes: {
-    "Languages": "Masai School, 2021 onwards",
-    "Backend (Python)": "Packed at DCKAP, 2022",
-    "Async & Caching": "Packed at DCKAP, 2022",
-    "APIs & Integrations": "Packed at DCKAP, 2022",
-    "Backend (Node)": "Packed at Masai School, 2021",
-    "Frontend": "Packed at Masai School, 2021",
+    "Languages": "since 2021 \u00b7 Masai School",
+    "Backend (Python)": "since 2022 \u00b7 DCKAP",
+    "Async & Caching": "since 2022 \u00b7 DCKAP",
+    "APIs & Integrations": "since 2022 \u00b7 DCKAP",
+    "Backend (Node)": "since 2021 \u00b7 Masai School",
+    "Frontend": "since 2021 \u00b7 Masai School",
     "Styling & UI": "Picked up along the way",
     "Databases": "Masai School, then DCKAP",
-    "Testing": "Packed at DCKAP, 2023",
-    "Cloud & DevOps": "Packed at DCKAP, 2024",
+    "Testing": "since 2023 \u00b7 DCKAP",
+    "Cloud & DevOps": "since 2024 \u00b7 DCKAP",
     "Tooling": "Picked up along the way",
-    "AI tools": "Loading for the road ahead",
+    "AI & LLMs": "since 2025 \u00b7 MCA in AI & ML",
+    "AI tools": "in the daily workflow",
   },
 
   skills: [
+    { name: "LLM APIs & Integration", iconComponent: TbBrain, iconColor: "#7C3AED", group: "AI & LLMs" },
+    { name: "Prompt Engineering", iconComponent: TbPrompt, iconColor: "#0F766E", group: "AI & LLMs" },
+    { name: "RAG (Retrieval-Augmented Generation)", iconComponent: TbDatabaseSearch, iconColor: "#B45309", group: "AI & LLMs" },
+    { name: "AI Chatbots & Assistants", iconComponent: TbMessageChatbot, iconColor: "#2563EB", group: "AI & LLMs" },
+
     { name: "Python", iconComponent: SiPython, iconColor: "#3776AB", group: "Languages" },
     { name: "JavaScript ES6+", icon: js, group: "Languages" },
     { name: "TypeScript", icon: typescript, group: "Languages" },
@@ -444,15 +429,15 @@ export const portfolio = {
     { name: "Jira", icon: jira, group: "Tooling" },
     { name: "npm", icon: npm, group: "Tooling" },
 
-    { name: "copilot", icon: copilot, group: "AI tools" },
-    { name: "Chatgpt", icon: chatgpt, group: "AI tools" },
+    { name: "GitHub Copilot", icon: copilot, group: "AI tools" },
+    { name: "ChatGPT", icon: chatgpt, group: "AI tools" },
     { name: "Gemini", icon: gemini, group: "AI tools" },
   ],
 
 
   contact: {
-    eyebrow: "Next stop",
-    headline: "Where should the road go next?",
+    eyebrow: "Contact",
+    headline: "Let's build something together",
     subheadline:
       "Share a role, project, or collaboration idea and I will get back to you.",
     form: {
@@ -463,9 +448,12 @@ export const portfolio = {
       messageLabel: "Message",
       messagePlaceholder: "Tell me about the opportunity or project",
       submitLabel: "Send message",
-      successMessage: "Thanks for Contact Me",
+      sendingMessage: "Sending\u2026",
+      successMessage: "Message delivered. I'll get back to you soon.",
+      errorMessage: "Couldn't send that. Email me directly instead.",
+      notConfiguredMessage: "The contact form isn't set up here. Email me directly instead.",
     },
-    directTitle: "Direct links",
+    directTitle: "contact.json",
     links: [
       {
         label: "guessme.smruti@gmail.com",
@@ -481,8 +469,24 @@ export const portfolio = {
         external: true,
       },
     ],
-    noteTitle: "Good roads for me",
+    noteTitle: "Looking for",
     note:
-      "Full-stack engineering roles built around Python and Flask APIs with React or Next.js on the frontend — integration platforms, async and data-heavy systems, and teams that own their services end to end.",
+      "AI-powered full-stack roles built around Python and Flask APIs, LLM features, and React or Next.js on the frontend — integration platforms, async and data-heavy systems, and teams that own their services end to end.",
+  },
+
+  // Shown only when REACT_APP_CHATBOT_ENABLED=true. See src/chat/.
+  chat: {
+    botName: "rusty",
+    launcherLabel: "ask rusty",
+    welcome:
+      "Hi! I'm Rusty, Smrutiranjan's AI assistant. I answer in his own words, so ask me anything: my AI skills, tech stack, current role, projects, or how to reach me.",
+    suggestions: [
+      "What AI skills do you have?",
+      "What is your tech stack?",
+      "Tell me about your current role",
+      "Are you open to new roles?",
+    ],
+    disclaimer: "Answers can be wrong. The resume is the source of truth.",
+    inputPlaceholder: "Ask a question\u2026",
   },
 };

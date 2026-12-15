@@ -1,0 +1,153 @@
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.projects > li,
+.project {
+  height: 100%;
+}
+
+.project .term-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.project-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--glass-border);
+  background: var(--bg-raised);
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 700ms var(--ease-out);
+}
+
+.project:hover .project-media img {
+  transform: scale(1.04);
+}
+
+/* Fade the screenshot into the window so the badges always read. */
+.project-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(5 7 11 / 0.55), transparent 35%, transparent 65%, rgb(5 7 11 / 0.6));
+  pointer-events: none;
+}
+
+.project-badges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-badges .tag {
+  background: rgb(5 7 11 / 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.project-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(18px, 2.6vw, 26px);
+}
+
+.project-type {
+  font-size: 0.78rem;
+}
+
+.project-content h3 {
+  margin-top: 6px;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.project-outcome {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--fg-muted);
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.project-more {
+  margin-top: 14px;
+}
+
+.project-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 6px;
+}
+
+.project-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-more summary svg {
+  color: var(--accent);
+  transition: transform 200ms ease;
+}
+
+.project-more[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.project-more > p {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.project-features {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 0.82rem;
+}
+
+.project-features li::before {
+  content: "→ ";
+  color: var(--accent);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

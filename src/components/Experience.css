@@ -1,0 +1,205 @@
+.gitlog {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding-left: 34px;
+}
+
+/* The branch line. */
+.gitlog::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 9px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent) 30%, rgb(var(--accent-rgb) / 0.15));
+  border-radius: 2px;
+}
+
+.commit {
+  position: relative;
+}
+
+.commit-node {
+  position: absolute;
+  top: 22px;
+  left: -32px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.12), 0 0 16px rgb(var(--accent-rgb) / 0.6);
+}
+
+.commit--role .commit-node {
+  background: var(--accent);
+}
+
+/* Work in progress branches off the main line, dashed. */
+.commit--ahead .commit-node {
+  border-style: dashed;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 4px rgb(var(--accent-2-rgb) / 0.12), 0 0 16px rgb(var(--accent-2-rgb) / 0.5);
+}
+
+.commit--ahead .commit-card {
+  border-style: dashed;
+}
+
+.commit-card {
+  padding: clamp(18px, 2.6vw, 26px);
+}
+
+.commit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.commit-hash {
+  color: var(--warn);
+  font-weight: 700;
+}
+
+.commit-ref {
+  font-weight: 700;
+}
+
+.commit-ref--head {
+  color: var(--accent-2);
+}
+
+.commit-ref--branch {
+  color: var(--danger);
+}
+
+.commit-ref--tag {
+  color: var(--warn);
+}
+
+.commit-date {
+  margin-left: auto;
+  color: var(--fg-dim);
+}
+
+.commit-head h3 {
+  margin-top: 10px;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.commit-place {
+  margin-top: 2px;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.commit-body {
+  margin-top: 12px;
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  max-width: 85ch;
+}
+
+.commit-diff {
+  margin-top: 14px;
+  border-top: 1px dashed var(--glass-border);
+  padding-top: 12px;
+}
+
+.commit-diff summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 0.82rem;
+  color: var(--fg);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 6px;
+}
+
+.commit-diff summary::-webkit-details-marker {
+  display: none;
+}
+
+.commit-diff summary svg {
+  color: var(--accent);
+  transition: transform 200ms ease;
+}
+
+.commit-diff[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.commit-diff ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: rgb(74 222 128 / 0.05);
+  border: 1px solid rgb(74 222 128 / 0.14);
+}
+
+.commit-diff li {
+  display: grid;
+  grid-template-columns: 1.4ch minmax(0, 1fr);
+  gap: 8px;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--fg);
+}
+
+.diff-plus {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+/* --- achievements ------------------------------------------------------- */
+
+.achievements {
+  margin-top: 28px;
+}
+
+.ach-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.achievements ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.achievements li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.ach-ok {
+  color: var(--ok);
+  font-weight: 700;
+  white-space: pre;
+}
+
+@media (max-width: 560px) {
+  .commit-date {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+
+  .achievements li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

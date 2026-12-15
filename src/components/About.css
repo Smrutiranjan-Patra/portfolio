@@ -1,0 +1,172 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.md-heading {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+.about-text {
+  margin-top: 14px;
+  color: var(--fg);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.about-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+}
+
+.metric strong {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 0 24px rgb(var(--accent-rgb) / 0.45);
+}
+
+.metric span {
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  line-height: 1.45;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.about-highlights > li,
+.highlight {
+  height: 100%;
+}
+
+/* An odd card out (the fifth) takes the full row instead of leaving a gap. */
+.about-highlights > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.highlight h3 {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.highlight p {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+/* --- pipeline ----------------------------------------------------------- */
+
+.pipeline {
+  margin-top: 20px;
+}
+
+.pipeline-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  counter-reset: stage;
+}
+
+.stage {
+  position: relative;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: rgb(255 255 255 / 0.025);
+}
+
+/* The connector between jobs, like a CI run graph. */
+.stage:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  right: -17px;
+  width: 18px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 8px rgb(var(--accent-rgb) / 0.7);
+}
+
+.stage-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+}
+
+.stage-check {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgb(var(--accent-rgb) / 0.15);
+  color: var(--accent);
+  border: 1px solid rgb(var(--accent-rgb) / 0.5);
+}
+
+.stage-check svg {
+  width: 13px;
+  height: 13px;
+}
+
+.stage h3 {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.stage p {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 980px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pipeline-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stage:nth-child(2)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-highlights,
+  .pipeline-stages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage:not(:last-child)::after {
+    top: auto;
+    bottom: -17px;
+    right: auto;
+    left: 26px;
+    width: 2px;
+    height: 18px;
+    display: block;
+  }
+}

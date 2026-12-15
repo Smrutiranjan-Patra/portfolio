@@ -1,0 +1,23 @@
+.prompt {
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
+}
+
+.prompt-user {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.prompt-path {
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+.prompt-sep {
+  color: var(--fg-dim);
+}
+
+.prompt-cmd {
+  color: var(--fg);
+}

@@ -3,10 +3,10 @@
   "name": "Smrutiranjan Patra Portfolio",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#05070b",
+  "theme_color": "#05070b",
   "scope": "/",
-  "description": "Portfolio of Smrutiranjan Patra, full stack developer building Python (Flask) APIs, async services, and React interfaces.",
+  "description": "Portfolio of Smrutiranjan Patra, AI-powered full stack developer building Python (Flask) APIs, LLM features, and React interfaces.",
   "icons": [
     {
       "src": "/fabicon.png",
