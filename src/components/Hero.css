@@ -1,0 +1,249 @@
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(18px, 2.5vw, 28px);
+  align-items: start;
+  min-height: 100svh;
+  padding-top: calc(var(--topbar-h) + 64px);
+  padding-bottom: 96px;
+}
+
+.hero-name {
+  margin-top: 18px;
+  font-size: clamp(2.2rem, 5.6vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+.hero-role {
+  margin-top: 12px;
+  color: var(--fg-muted);
+  font-size: 0.92rem;
+}
+
+.hero-headline {
+  margin-top: 22px;
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--fg);
+}
+
+.hero-focus {
+  margin-top: 20px;
+  min-height: 3.4em;
+  font-size: 0.95rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 24px;
+  font-size: 0.85rem;
+}
+
+.hero-flags a {
+  color: var(--fg-muted);
+  transition: color 160ms ease;
+}
+
+.hero-flags a:hover {
+  color: var(--accent);
+}
+
+/* --- neofetch ----------------------------------------------------------- */
+
+.hero-fetch {
+  margin-top: clamp(0px, 6vw, 72px);
+}
+
+.fetch {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.fetch-logo {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  /* Box-drawing glyphs only join up at a line height of exactly 1. */
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  color: var(--accent);
+  text-shadow: 0 0 14px rgb(var(--accent-rgb) / 0.55);
+}
+
+.fetch-info {
+  margin: 0;
+  font-size: 0.8rem;
+  min-width: 0;
+}
+
+.fetch-info dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.fetch-head dd {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.fetch-rule {
+  height: 1px;
+  margin: 8px 0 10px;
+  background: repeating-linear-gradient(90deg, var(--fg-dim) 0 6px, transparent 6px 10px);
+  opacity: 0.6;
+}
+
+.fetch-row {
+  display: grid;
+  grid-template-columns: 9ch minmax(0, 1fr);
+  gap: 8px;
+  padding: 1px 0;
+}
+
+.fetch-row dt {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.fetch-row dd {
+  color: var(--fg-muted);
+}
+
+.fetch-status {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--fg) !important;
+}
+
+.status-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6);
+  animation: status-pulse 2s ease-out infinite;
+  transform: translateY(-1px);
+}
+
+@keyframes status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 9px rgb(74 222 128 / 0);
+  }
+}
+
+.fetch-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.fetch-stats li {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: rgb(255 255 255 / 0.03);
+}
+
+.fetch-stats strong {
+  font-size: 1.35rem;
+  line-height: 1;
+  text-shadow: 0 0 18px rgb(var(--accent-rgb) / 0.5);
+}
+
+.fetch-stats span {
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+  line-height: 1.35;
+}
+
+.fetch-palette {
+  display: flex;
+  gap: 4px;
+  margin-top: 18px;
+}
+
+.fetch-palette span {
+  flex: 1;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* --- scroll cue --------------------------------------------------------- */
+
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-dim);
+  font-size: 0.75rem;
+  transform: translateX(-50%);
+  transition: color 160ms ease;
+}
+
+.hero-scroll:hover {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scroll svg {
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .hero-fetch {
+    margin-top: 0;
+  }
+
+  .hero-scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 460px) {
+  .fetch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fetch-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

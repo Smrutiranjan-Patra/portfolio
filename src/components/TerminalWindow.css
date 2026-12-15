@@ -1,0 +1,103 @@
+.term {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  transition: box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.term-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--glass-border);
+  background: rgb(255 255 255 / 0.025);
+  font-size: 0.78rem;
+  color: var(--fg-dim);
+}
+
+.term-dots {
+  display: inline-flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.term-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.term-dots span:nth-child(2) {
+  background: #febc2e;
+}
+
+.term-dots span:nth-child(3) {
+  background: #28c840;
+}
+
+.term-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  /* Optically centre against the dots on the left. */
+  padding-right: 45px;
+}
+
+.term-actions {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.term-actions ~ .term-title,
+.term-title:has(+ .term-actions) {
+  padding-right: 0;
+}
+
+.term-body {
+  position: relative;
+  flex: 1;
+  padding: clamp(18px, 3vw, 28px);
+}
+
+/* --- 3D tilt ------------------------------------------------------------ */
+
+.term--tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--ease-out), box-shadow 260ms ease;
+  will-change: transform;
+}
+
+.term--tilt[data-tilting="true"] {
+  transition: transform 80ms linear, box-shadow 260ms ease;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow), var(--glow);
+}
+
+.term-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--gx, 50%) var(--gy, 0%),
+    rgb(255 255 255 / 0.08),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.term--tilt[data-tilting="true"] .term-glare {
+  opacity: 1;
+}

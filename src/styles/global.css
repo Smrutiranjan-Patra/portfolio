@@ -1,0 +1,399 @@
+/* ==========================================================================
+   Design tokens
+   The accent values below are first-paint defaults; src/lib/accent.js
+   overwrites them at runtime when a visitor picks another colour scheme.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --bg: #05070b;
+  --bg-raised: #0a0e15;
+  --fg: #e6edf3;
+  --fg-muted: #a3afbc;
+  --fg-dim: #7f8b99;
+
+  --accent: #39ff88;
+  --accent-rgb: 57 255 136;
+  --accent-2: #00e5ff;
+  --accent-2-rgb: 0 229 255;
+  --on-accent: #03110a;
+  --warn: #ffb547;
+  --danger: #ff6b78;
+  --ok: #4ade80;
+
+  /* Glass: translucent enough to see the scene move behind it, opaque
+     enough that body text always reads. */
+  --glass-bg: rgb(11 16 24 / 0.66);
+  --glass-bg-strong: rgb(11 16 24 / 0.9);
+  --glass-border: rgb(255 255 255 / 0.09);
+  --glass-highlight: rgb(255 255 255 / 0.07);
+  --glass-blur: 18px;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow: 0 30px 80px -24px rgb(0 0 0 / 0.65);
+  --glow: 0 0 0 1px rgb(var(--accent-rgb) / 0.12), 0 24px 70px -28px rgb(var(--accent-rgb) / 0.45);
+
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --topbar-h: 60px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar-h) + 24px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.65;
+  font-feature-settings: "calt" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgb(var(--accent-rgb) / 0.3);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  transform: translateY(-200%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+.container {
+  width: min(var(--container), 100%);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  padding: clamp(72px, 11vw, 140px) 0 0;
+}
+
+/* ==========================================================================
+   Glass
+   Prefixed property first: the CSS minifier keeps only the last of two
+   declarations it considers equivalent, and Chrome needs the unprefixed one.
+   ========================================================================== */
+
+.glass {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow);
+}
+
+/* A faint gradient rim that catches the accent colour. */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgb(var(--accent-rgb) / 0.35),
+    transparent 30%,
+    transparent 70%,
+    rgb(var(--accent-2-rgb) / 0.25)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--glass-bg-strong);
+  }
+}
+
+/* Blur over a live WebGL scene is the most expensive thing on the page;
+   small screens get a flat, more opaque panel instead. */
+@media (max-width: 720px) {
+  .glass {
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ==========================================================================
+   Shared type
+   ========================================================================== */
+
+.accent {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--fg-muted);
+}
+
+.comment {
+  color: var(--fg-dim);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, var(--fg) 30%, var(--accent) 70%, var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgb(var(--accent-rgb) / 0.8);
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms ease, background 180ms ease,
+    border-color 180ms ease, color 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / 0.4), 0 10px 30px -8px rgb(var(--accent-rgb) / 0.6);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / 0.6), 0 16px 40px -8px rgb(var(--accent-rgb) / 0.75);
+}
+
+.btn-ghost {
+  background: rgb(255 255 255 / 0.04);
+  border-color: var(--glass-border);
+  color: var(--fg);
+}
+
+.btn-ghost:hover {
+  border-color: rgb(var(--accent-rgb) / 0.5);
+  color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.06);
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: progress;
+  transform: none;
+}
+
+/* ==========================================================================
+   Section heading: a prompt line, then the headline
+   ========================================================================== */
+
+.section-head {
+  width: fit-content;
+  max-width: 820px;
+  margin-bottom: clamp(24px, 3.5vw, 36px);
+  padding: clamp(18px, 3vw, 28px) clamp(20px, 3.4vw, 32px);
+}
+
+.section-head h2 {
+  margin-top: 14px;
+  font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.section-head .lede {
+  margin-top: 14px;
+  color: var(--fg-muted);
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   Entrance animation: rise out of the page with a slight 3D tip
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: perspective(1200px) translateY(40px) rotateX(8deg);
+    transform-origin: 50% 0;
+    transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Chips and tags
+   ========================================================================== */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.28);
+  background: rgb(var(--accent-rgb) / 0.07);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tag--plain {
+  border-color: var(--glass-border);
+  background: rgb(255 255 255 / 0.04);
+  color: var(--fg-muted);
+}
