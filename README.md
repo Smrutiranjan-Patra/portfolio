@@ -15,7 +15,7 @@ npm run preview         # serve the production build
 npm run lint            # ESLint (flat config, react-hooks rules)
 ```
 
-Node.js 20.19 or newer is required.
+Node.js 22.13 or newer is required (pdf.js needs it).
 
 ## Environment variables
 
@@ -68,6 +68,41 @@ Your backend is where the model key lives. It should also:
 ```bash
 REACT_APP_CHATBOT_ENABLED=true npm start
 ```
+
+## Deploying to Netlify
+
+The site deploys on Netlify. [`netlify.toml`](netlify.toml) holds the build settings and overrides the Netlify UI:
+
+- **Build:** `npm run build`, published from `build/`, on Node 24.
+- **Caching:** hashed files in `/assets` are cached for a year, and the service worker is always revalidated, so visitors never get stuck on an old version.
+- **Security headers:** a Content-Security-Policy (no inline scripts, no framing), `nosniff`, a strict referrer policy, and a permissions policy.
+
+### One-time setup in the Netlify UI
+
+Environment variables are read at **build** time, so they must exist on Netlify, not just in your local `.env`. Go to **Site configuration → Environment variables** and add:
+
+| Variable | Value |
+| --- | --- |
+| `REACT_APP_EMAILJS_SERVICE_ID` | from EmailJS |
+| `REACT_APP_EMAILJS_TEMPLATE_ID` | from EmailJS |
+| `REACT_APP_EMAILJS_PUBLIC_KEY` | from EmailJS |
+| `REACT_APP_CHATBOT_ENABLED` | `true` to show Rusty |
+| `REACT_APP_CHATBOT_API_URL` | your chatbot backend, once it exists |
+
+Use the scope **All deploy contexts** so pull-request deploy previews get them too. Then go to **Deploys → Trigger deploy → Deploy site**. Changing a variable always needs a new deploy.
+
+Every pull request gets a deploy preview URL from Netlify. Check the change there before merging.
+
+### Hosting the chatbot backend
+
+Netlify Functions run JavaScript, TypeScript or Go, not Python. For Rusty's backend, either:
+
+- host the Python service elsewhere (Render, Railway, Fly.io) and set `REACT_APP_CHATBOT_API_URL` to it, or
+- write it as a Netlify Function, so it's served from the same site.
+
+Either way, keep the model API key as a plain server-side variable such as `GROQ_API_KEY`. Never prefix it with `REACT_APP_`, because those values ship to the browser.
+
+The CSP allows the site to call any HTTPS endpoint (`connect-src 'self' https:`), so no header change is needed when you add the backend URL.
 
 ## Project structure
 
