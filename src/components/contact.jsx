@@ -11,15 +11,15 @@ export const ContactUs = () => {
 const sendEmail = async () => {
          try {
              const response = await emailjs.sendForm(
-                 process.env.REACT_APP_EMAILJS_SERVICE_ID,
-                 process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+                 import.meta.env.REACT_APP_EMAILJS_SERVICE_ID,
+                 import.meta.env.REACT_APP_EMAILJS_TEMPLATE_ID,
                  form.current,
-                 process.env.REACT_APP_EMAILJS_PUBLIC_KEY
+                 { publicKey: import.meta.env.REACT_APP_EMAILJS_PUBLIC_KEY }
              );
 
-             console.log("SUCCESS!", response);
+             console.log("Message sent", response.status);
          } catch (error) {
-             console.log("FAILED...", error);
+             console.error("Message failed to send", error?.status);
          }
      };
 
