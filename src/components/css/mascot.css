@@ -20,8 +20,10 @@
     opacity: 1;
 }
 
-/* Out of the way while the resume drawer is open. */
-.mascot[data-hidden="yes"] {
+/* Out of the way while the resume drawer is open, or when there is nowhere
+   on screen to park without covering content. */
+.mascot[data-hidden="yes"],
+.mascot[data-awake="yes"][data-away="yes"] {
     opacity: 0;
     pointer-events: none;
 }
@@ -139,6 +141,14 @@
     transform-origin: right top;
 }
 
+/* Parked where the bubble would cover content: he keeps quiet. The extra
+   attribute keeps this ahead of the reduced-motion override below. */
+.mascot[data-quiet="yes"][data-awake] .mascot-bubble {
+    opacity: 0;
+    transform: scale(0.84);
+    pointer-events: none;
+}
+
 /* He only talks once he has stopped moving. */
 .mascot[data-resting="no"] .mascot-bubble {
     opacity: 0;
@@ -191,6 +201,14 @@
     .mascot-bubble p {
         font-size: 0.76rem;
         line-height: 1.35;
+    }
+}
+
+/* Phones: page content spans the full width, so there is nowhere for him to
+   park without covering text. He sits this one out. */
+@media (max-width: 720px) {
+    .mascot {
+        display: none;
     }
 }
 

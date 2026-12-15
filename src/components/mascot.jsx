@@ -40,6 +40,79 @@ const TOP_SAFE = 90; // clear of the header
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
+// --- finding somewhere to park ------------------------------------------------
+// When he stops, he looks for a spot where neither he nor his speech bubble
+// covers anything you might want to read.
+
+const PARK_STEP = 20; // px between candidate spots, top to bottom
+const BUBBLE_GAP = 8; // matches the bubble offset in mascot.css
+const CLEARANCE = 6; // px of breathing room kept between him and any content
+// Scrolls shorter than this fraction of the viewport (a nudge, or the browser
+// adjusting for an image that loaded) don't send him off driving again.
+const NUDGE = 0.25;
+
+// Elements that are content in their own right, whatever their background.
+const CONTENT_TAGS = new Set([
+    "H1", "H2", "H3", "H4", "H5", "H6", "P", "A", "SPAN", "STRONG", "EM", "LI",
+    "IMG", "BUTTON", "LABEL", "INPUT", "TEXTAREA", "SELECT", "FORM", "IFRAME",
+    "VIDEO", "SVG", "PATH", "CIRCLE", "RECT", "G",
+]);
+
+const isTransparent = (color) =>
+    color === "transparent" || /rgba\([^)]*,\s*0\)$/.test(color);
+
+/** Is the element under this point something he would be parking on? */
+const isOccupied = (element, cache) => {
+    if (cache.has(element)) {
+        return cache.get(element);
+    }
+
+    let occupied = false;
+    for (let node = element; node && node !== document.body; node = node.parentElement) {
+        // Past these there is only page background and scenery.
+        if (node.tagName === "MAIN" || node.tagName === "CANVAS" || node.classList.contains("App")) {
+            break;
+        }
+        if (CONTENT_TAGS.has(node.tagName.toUpperCase())) {
+            occupied = true;
+            break;
+        }
+        const style = window.getComputedStyle(node);
+        if (style.backgroundImage !== "none" || !isTransparent(style.backgroundColor)) {
+            occupied = true;
+            break;
+        }
+    }
+
+    cache.set(element, occupied);
+    return occupied;
+};
+
+/**
+ * Sample a grid of points over the box, grown by CLEARANCE on every side;
+ * clear only if every point is empty.
+ */
+const isClearBox = (boxX, boxY, boxWidth, boxHeight, cache) => {
+    const x = boxX - CLEARANCE;
+    const y = boxY - CLEARANCE;
+    const width = boxWidth + CLEARANCE * 2;
+    const height = boxHeight + CLEARANCE * 2;
+    const cols = Math.max(2, Math.ceil(width / 30) + 1);
+    const rows = Math.max(2, Math.ceil(height / 16) + 1);
+
+    for (let r = 0; r < rows; r += 1) {
+        const py = y + (height * r) / (rows - 1);
+        for (let c = 0; c < cols; c += 1) {
+            const px = x + (width * c) / (cols - 1);
+            const hit = document.elementFromPoint(px, py);
+            if (hit && isOccupied(hit, cache)) {
+                return false;
+            }
+        }
+    }
+    return true;
+};
+
 const Mascot = ({ hidden }) => {
     const { mascot } = portfolio;
 
@@ -50,6 +123,10 @@ const Mascot = ({ hidden }) => {
     const [dismissed, setDismissed] = useState(false);
     const [awake, setAwake] = useState(false);
     const [facing, setFacing] = useState(1);
+    // No clear spot on screen: he waits out of sight until the next scroll.
+    const [away, setAway] = useState(false);
+    // Room for the van but not the bubble: he parks without talking.
+    const [quiet, setQuiet] = useState(false);
 
     const rootRef = useRef(null);
     const eyesRef = useRef(null);
@@ -114,6 +191,77 @@ const Mascot = ({ hidden }) => {
             setBubbleBelow(y < TOP_SAFE + 70);
         };
 
+        /**
+         * The nearest spot to where he was heading that covers no content.
+         * Tries his own side of the screen first, then the other side.
+         */
+        const findParking = () => {
+            const root = rootRef.current;
+            if (!root || window.getComputedStyle(root).display === "none") {
+                return null;
+            }
+
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const vanW = root.offsetWidth || VAN_WIDTH;
+            const vanH = root.offsetHeight || VAN_HEIGHT;
+            const bubble = root.querySelector(".mascot-bubble");
+            const bubbleW = bubble ? bubble.offsetWidth : 230;
+            const bubbleH = bubble ? bubble.offsetHeight : 72;
+
+            const minY = TOP_SAFE;
+            const maxY = Math.max(TOP_SAFE, vh - vanH - EDGE);
+            const leftX = EDGE;
+            const rightX = Math.max(EDGE, vw - vanW - EDGE);
+            const preferRight = target.current.x + vanW / 2 > vw * 0.55;
+            const xs = preferRight ? [rightX, leftX] : [leftX, rightX];
+
+            // Nearest first: where he was heading, then fanning out up and down.
+            const startY = clamp(target.current.y, minY, maxY);
+            const ys = [startY];
+            for (let d = PARK_STEP; startY - d >= minY || startY + d <= maxY; d += PARK_STEP) {
+                if (startY - d >= minY) ys.push(startY - d);
+                if (startY + d <= maxY) ys.push(startY + d);
+            }
+
+            const cache = new Map();
+            const fits = (bx, by, bw, bh) =>
+                by >= EDGE && by + bh <= vh - EDGE && isClearBox(bx, by, bw, bh, cache);
+
+            // Hidden for the scan so he doesn't find himself.
+            const previousVisibility = root.style.visibility;
+            root.style.visibility = "hidden";
+            try {
+                let quietSpot = null;
+                for (const x of xs) {
+                    const spotSide = x + vanW / 2 > vw * 0.55 ? "right" : "left";
+                    const bubbleX = spotSide === "right" ? x + vanW - bubbleW : x;
+                    for (const y of ys) {
+                        if (!fits(x, y, vanW, vanH)) {
+                            continue;
+                        }
+                        const preferBelow = y < TOP_SAFE + 70;
+                        for (const below of preferBelow ? [true, false] : [false, true]) {
+                            const bubbleY = below ? y + vanH + BUBBLE_GAP : y - BUBBLE_GAP - bubbleH;
+                            if (fits(bubbleX, bubbleY, bubbleW, bubbleH)) {
+                                return { x, y, side: spotSide, below, talk: true };
+                            }
+                        }
+                        if (!quietSpot) {
+                            quietSpot = { x, y, side: spotSide, below: preferBelow, talk: false };
+                        }
+                    }
+                }
+                return quietSpot;
+            } finally {
+                root.style.visibility = previousVisibility;
+            }
+        };
+
+        let settleOnArrive = false;
+        // Scroll position at his last parking; null while he is driving.
+        let parkedAtScroll = null;
+
         // --- the drive loop --------------------------------------------------
         const step = () => {
             const dx = target.current.x - pos.current.x;
@@ -135,6 +283,10 @@ const Mascot = ({ hidden }) => {
             // Park the loop once he has arrived; scrolling wakes it again.
             if (Math.hypot(dx, dy) < 0.4) {
                 rafId.current = null;
+                if (settleOnArrive) {
+                    settleOnArrive = false;
+                    setResting(true);
+                }
                 return;
             }
             rafId.current = window.requestAnimationFrame(step);
@@ -146,6 +298,42 @@ const Mascot = ({ hidden }) => {
             }
         };
 
+        /** Once scrolling stops: find a clear spot and pull in there. */
+        const park = (instant = false) => {
+            const spot = findParking();
+            parkedAtScroll = window.scrollY;
+            if (!spot) {
+                setAway(true);
+                return;
+            }
+
+            setAway(false);
+            setQuiet(!spot.talk);
+            setSide(spot.side);
+            setBubbleBelow(spot.below);
+            target.current = { x: spot.x, y: spot.y };
+
+            if (instant || reduce.current) {
+                // No roaming for reduced motion: place him and stop.
+                pos.current = { ...target.current };
+                write();
+                setResting(true);
+                return;
+            }
+
+            // Moving to a new spot: quiet until he gets there.
+            if (Math.hypot(spot.x - pos.current.x, spot.y - pos.current.y) > 2) {
+                setResting(false);
+            }
+            settleOnArrive = true;
+            wake();
+        };
+
+        const parkSoon = () => {
+            window.clearTimeout(idleTimer.current);
+            idleTimer.current = window.setTimeout(() => park(), 400);
+        };
+
         let ticking = false;
         const onScroll = () => {
             if (ticking) {
@@ -154,26 +342,34 @@ const Mascot = ({ hidden }) => {
             ticking = true;
             window.requestAnimationFrame(() => {
                 ticking = false;
-                computeTarget();
 
-                if (reduce.current) {
-                    // No roaming for reduced motion: place him and stop.
-                    pos.current = { ...target.current };
-                    write();
-                    return;
+                const nudged = parkedAtScroll !== null &&
+                    Math.abs(window.scrollY - parkedAtScroll) < window.innerHeight * NUDGE;
+
+                // A real scroll: off he goes towards this section's perch. A
+                // nudge only means re-checking his spot once things settle.
+                if (!nudged) {
+                    parkedAtScroll = null;
+                    computeTarget();
+
+                    if (!reduce.current) {
+                        settleOnArrive = false;
+                        setAway(false);
+                        setResting(false);
+                        wake();
+                    }
                 }
 
-                setResting(false);
-                wake();
-
-                window.clearTimeout(idleTimer.current);
-                idleTimer.current = window.setTimeout(() => setResting(true), 400);
+                parkSoon();
             });
         };
 
         const onResize = () => {
             computeTarget();
-            wake();
+            if (!reduce.current) {
+                wake();
+            }
+            parkSoon();
         };
 
         computeTarget();
@@ -184,6 +380,9 @@ const Mascot = ({ hidden }) => {
             pos.current = { ...target.current };
             write();
         }
+        // Before he fades in, move him off anything he landed on.
+        window.clearTimeout(idleTimer.current);
+        idleTimer.current = window.setTimeout(() => park(true), 600);
 
         window.addEventListener("scroll", onScroll, { passive: true });
         window.addEventListener("resize", onResize);
@@ -250,6 +449,8 @@ const Mascot = ({ hidden }) => {
             data-resting={resting ? "yes" : "no"}
             data-side={side}
             data-bubble-below={bubbleBelow ? "yes" : "no"}
+            data-away={away ? "yes" : "no"}
+            data-quiet={quiet ? "yes" : "no"}
         >
             <div className="mascot-body" style={{ "--facing": facing }} aria-hidden="true">
                 <svg viewBox="0 0 120 96" className="mascot-van" role="img">

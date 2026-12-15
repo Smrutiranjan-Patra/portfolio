@@ -14,15 +14,23 @@ const Header = ({ theme, onThemeToggle, onResumeOpen, hidden }) => {
     return (
         <header className="site-header" data-hidden={hidden && !isMenuOpen ? "yes" : "no"}>
             <nav id="navigation" aria-label="Primary navigation">
-                <a id="logo" href="#home" aria-label={`${portfolio.name} home`}>
-                    <span className="logo-mark">{portfolio.initials}</span>
-                    <span className="logo-text">{portfolio.shortName}</span>
-                    <span onClick={onThemeToggle}>
+                <div className="brand">
+                    <a id="logo" href="#home" aria-label={`${portfolio.name} home`}>
+                        <span className="logo-mark">{portfolio.initials}</span>
+                        <span className="logo-text">{portfolio.shortName}</span>
+                    </a>
+                    <button
+                        type="button"
+                        className="theme-button"
+                        aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+                        title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+                        onClick={onThemeToggle}
+                    >
                         {isDark
-                            ? <GiSunrise className="theme-icon" />
-                            : <GiSunset className="theme-icon" />}
-                    </span>
-                </a>
+                            ? <GiSunrise className="theme-icon" aria-hidden="true" />
+                            : <GiSunset className="theme-icon" aria-hidden="true" />}
+                    </button>
+                </div>
 
                 <button
                     className="menu-toggle"
