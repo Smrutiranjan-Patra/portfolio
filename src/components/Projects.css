@@ -1,12 +1,24 @@
 .projects {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
+/* Closed, the cards in a row share one height so their buttons line up. */
 .projects > li,
 .project {
   height: 100%;
+}
+
+/* Once any card's details are open, every card takes its own height again, so
+   opening one doesn't stretch the others in its row with empty space. */
+.projects:has(.project-more[open]) > li {
+  align-self: start;
+}
+
+.projects:has(.project-more[open]) > li,
+.projects:has(.project-more[open]) .project {
+  height: auto;
 }
 
 .project .term-body {
@@ -146,7 +158,9 @@
   padding-top: 20px;
 }
 
-@media (max-width: 900px) {
+/* Three cards in a row needs ~1024px to stay readable. Below that, one column:
+   two would leave the third card alone on its own row. */
+@media (max-width: 1023px) {
   .projects {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -239,6 +239,8 @@ const ChatWidget = () => {
         ref={launcherRef}
         type="button"
         className="chat-launcher glass"
+        // The visible text is hidden on small screens, so name the button here.
+        aria-label={open ? "Close chat" : chat.launcherLabel}
         aria-expanded={open}
         aria-controls="chat-panel"
         onClick={() => (open ? close() : setOpen(true))}
