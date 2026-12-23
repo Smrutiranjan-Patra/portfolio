@@ -30,7 +30,15 @@ export const Projects = () => {
               aria-labelledby={`project-${slug(project.name)}`}
             >
               <div className="project-media">
-                <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
+                {/* 16:9 to match .project-media; CSS sizes it, these only reserve the box. */}
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="project-badges">
                   <span className="tag">{project.label || projectsSection.label}</span>
                   {project.status && <span className="tag tag--plain">{project.status}</span>}

@@ -1,5 +1,5 @@
 import {
-  jsVisualizerPreview, neoathlonPreview, html, css, js, node, express, npm, mongo, psql, msql, react, redux, github, typescript, tailwind, antd, next, jest, rtl, glab, jira, postman, docker, copilot, chatgpt, gemini
+  jsVisualizerPreview, neoathlonPreview, rustyPreview, html, css, js, node, express, npm, mongo, psql, msql, react, redux, github, typescript, tailwind, antd, next, jest, rtl, glab, jira, postman, docker, copilot, chatgpt, gemini
 } from "../assets/index.js"
 import {
   SiPython, SiFlask, SiSqlalchemy, SiGunicorn, SiCelery, SiRedis, SiJsonwebtokens,
@@ -316,6 +316,29 @@ export const portfolio = {
       live: "https://neoathlon.com",
     },
     {
+      name: "Rusty",
+      type: "AI Assistant / RAG Service",
+      role: "Creator and Developer",
+      status: "Live on this site",
+      outcome:
+        "Built the AI assistant in the corner of this page: recruiters ask about my experience, skills and projects, and it answers from what this site says, streamed word by word.",
+      description:
+        "Rusty is a retrieval-augmented generation (RAG) service. A headless browser scrapes this portfolio, splits it into heading-aware chunks and stores their embeddings in Qdrant. Each question is embedded, the closest chunks are fetched and put back in page order, and a Groq-hosted LLM writes the answer from them alone. Anything the site doesn't cover gets a fixed fallback reply instead of a made-up answer.",
+      tech: ["Python", "FastAPI", "Groq", "Qdrant", "ONNX Runtime", "Playwright", "React"],
+      features: [
+        "Answers only from this site's content, with a fixed fallback otherwise",
+        "Streamed replies over a plain-text FastAPI endpoint",
+        "Follow-up questions use the last 6 turns of the conversation",
+        "Playwright scraper that renders the React site and chunks it by heading",
+        "Embeddings on ONNX Runtime, so the server fits Render's 512 MB free tier",
+        "Rate-limit and outage errors shown to the visitor with a retry",
+        "Lazy-loaded chat widget that costs nothing when turned off",
+      ],
+      image: rustyPreview,
+      imageAlt: "Rusty chat panel answering a question about my current role",
+      repo: "https://github.com/Smrutiranjan-Patra/Rusty",
+    },
+    {
       name: "JS Visualizer",
       type: "Developer Tool / Educational Platform",
       role: "Creator and Developer",
@@ -479,12 +502,12 @@ export const portfolio = {
     botName: "rusty",
     launcherLabel: "ask rusty",
     welcome:
-      "Hi! I'm Rusty, Smrutiranjan's AI assistant. I answer in his own words, so ask me anything: my AI skills, tech stack, current role, projects, or how to reach me.",
+      "Hello, I am Rusty, Smrutiranjan's personal portfolio assistant. Ask me anything about his experience, skills, projects or education.",
     suggestions: [
-      "What AI skills do you have?",
-      "What is your tech stack?",
-      "Tell me about your current role",
-      "Are you open to new roles?",
+      "How much overall experience does he have?",
+      "What is his tech stack?",
+      "Tell me about his current role",
+      "Which companies has he worked for?",
     ],
     disclaimer: "Answers can be wrong. The resume is the source of truth.",
     inputPlaceholder: "Ask a question\u2026",

@@ -2,7 +2,7 @@ import "./ChatWidget.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FiCornerDownLeft, FiSquare, FiTrash2, FiX, FiRotateCw } from "react-icons/fi";
 import { portfolio } from "../data/portfolio";
-import { askChatbot, chatMode } from "./chatClient";
+import { askChatbot, ChatError, chatMode } from "./chatClient";
 
 const MAX_INPUT = 500;
 let nextId = 0;
@@ -119,7 +119,11 @@ const ChatWidget = () => {
       } else {
         update(bot.id, {
           status: "error",
-          content: "Couldn't reach the chat service. Check your connection and try again.",
+          // The backend's own reason (e.g. "Rusty could not answer right now") when it
+          // gave one; otherwise the request never got an answer at all.
+          content:
+            (error instanceof ChatError && error.userMessage) ||
+            "Couldn't reach the chat service. Check your connection and try again.",
         });
       }
     } finally {
@@ -235,6 +239,8 @@ const ChatWidget = () => {
         ref={launcherRef}
         type="button"
         className="chat-launcher glass"
+        // The visible text is hidden on small screens, so name the button here.
+        aria-label={open ? "Close chat" : chat.launcherLabel}
         aria-expanded={open}
         aria-controls="chat-panel"
         onClick={() => (open ? close() : setOpen(true))}

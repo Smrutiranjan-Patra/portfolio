@@ -186,15 +186,22 @@
 
 .chat-thinking {
   color: var(--fg-dim);
+  white-space: nowrap;
 }
 
+/* The dots grow from 0 to 3ch wide. They must not wrap inside that narrow box
+   (the chat text allows breaking anywhere), or they stack on top of each other.
+   jump-none makes the 4 steps land on 0, 1, 2 and 3ch, i.e. whole dots; plain
+   steps(4) stops at 0, 0.75, 1.5 and 2.25ch, clipping dots and never showing all 3. */
 .chat-thinking-dots::after {
   content: "...";
   display: inline-block;
   width: 3ch;
   overflow: hidden;
+  white-space: nowrap;
+  overflow-wrap: normal;
   vertical-align: bottom;
-  animation: chat-dots 1.2s steps(4) infinite;
+  animation: chat-dots 1.6s steps(4, jump-none) infinite;
 }
 
 @keyframes chat-dots {

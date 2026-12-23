@@ -178,8 +178,9 @@ ol {
   z-index: 1;
 }
 
+/* Top only: the shorthand would also zero .container's side gutters. */
 .section {
-  padding: clamp(72px, 11vw, 140px) 0 0;
+  padding-top: clamp(72px, 11vw, 140px);
 }
 
 /* ==========================================================================

@@ -52,8 +52,10 @@ Content-Type: application/json
 
 The last 12 turns are sent, oldest first. Failed turns are not included. Respond with **either**:
 
-- `Content-Type: application/json` and `{ "reply": "..." }`, or
-- any text type (e.g. `text/plain`) with the reply as the body. It is read as a stream, so tokens appear as you write them.
+- any text type (e.g. `text/plain`) with the reply as the body, preferably streamed: it is read as it arrives, so the answer starts appearing while the model is still writing it (Rusty, the backend in `../rusty`, does this), or
+- `Content-Type: application/json` and `{ "reply": "..." }`.
+
+Either way the reply is typed out on screen a couple of characters per frame, catching up when the stream gets ahead. Visitors with reduced motion turned on see text as soon as it arrives. The speed is set by `CHARS_PER_FRAME` in `src/chat/chatClient.js`.
 
 Any non-2xx status shows an error line with a retry button. The request is cancelled if the visitor presses stop, clears the chat, or leaves.
 

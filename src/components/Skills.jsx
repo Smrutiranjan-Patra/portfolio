@@ -12,7 +12,7 @@ const folderName = (group) =>
 
 const SkillIcon = ({ skill }) => {
   if (skill.icon) {
-    return <img src={skill.icon} alt="" loading="lazy" decoding="async" />;
+    return <img src={skill.icon} alt="" width="18" height="18" loading="lazy" decoding="async" />;
   }
   if (skill.iconComponent) {
     const Icon = skill.iconComponent;
