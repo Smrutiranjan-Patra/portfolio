@@ -479,12 +479,12 @@ export const portfolio = {
     botName: "rusty",
     launcherLabel: "ask rusty",
     welcome:
-      "Hi! I'm Rusty, Smrutiranjan's AI assistant. I answer in his own words, so ask me anything: my AI skills, tech stack, current role, projects, or how to reach me.",
+      "Hello, I am Rusty, Smrutiranjan's personal portfolio assistant. Ask me anything about his experience, skills, projects or education.",
     suggestions: [
-      "What AI skills do you have?",
-      "What is your tech stack?",
-      "Tell me about your current role",
-      "Are you open to new roles?",
+      "How much overall experience does he have?",
+      "What is his tech stack?",
+      "Tell me about his current role",
+      "Which companies has he worked for?",
     ],
     disclaimer: "Answers can be wrong. The resume is the source of truth.",
     inputPlaceholder: "Ask a question\u2026",

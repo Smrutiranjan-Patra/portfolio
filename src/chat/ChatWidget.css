@@ -186,13 +186,18 @@
 
 .chat-thinking {
   color: var(--fg-dim);
+  white-space: nowrap;
 }
 
+/* The dots grow from 0 to 3ch wide. They must not wrap inside that narrow box
+   (the chat text allows breaking anywhere), or they stack on top of each other. */
 .chat-thinking-dots::after {
   content: "...";
   display: inline-block;
   width: 3ch;
   overflow: hidden;
+  white-space: nowrap;
+  overflow-wrap: normal;
   vertical-align: bottom;
   animation: chat-dots 1.2s steps(4) infinite;
 }
